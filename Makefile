@@ -13,11 +13,11 @@ BUILD  := build/$(TARGET)
 
 ifeq ($(TARGET),qnx-x86_64)
   CXX      := q++
-  CXXARCH  := -Vgcc_ntox86_64
+  CXXARCH  := -Vgcc_ntox86_64 -D_QNX_SOURCE
   LDLIBS   := -lsocket -lm
 else ifeq ($(TARGET),qnx-aarch64le)
   CXX      := q++
-  CXXARCH  := -Vgcc_ntoaarch64le
+  CXXARCH  := -Vgcc_ntoaarch64le -D_QNX_SOURCE
   LDLIBS   := -lsocket -lm
 else
   CXX      ?= g++

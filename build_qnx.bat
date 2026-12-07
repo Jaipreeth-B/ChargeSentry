@@ -29,7 +29,9 @@ set OUT=out\%ARCH%
 if not exist %OUT% mkdir %OUT%
 
 REM No -static: QNX SDP 8.0 known issue 2937343.
-set FLAGS=-V%VARIANT% -std=c++17 -O2 -Wall -Iinclude -Ifirmware\uno_watchdog
+REM -D_QNX_SOURCE: strict -std=c++17 sets __STRICT_ANSI__, which makes the QNX
+REM headers hide POSIX/QNX APIs (clock_gettime, sigaction, nanosleep, ...).
+set FLAGS=-V%VARIANT% -std=c++17 -D_QNX_SOURCE -O2 -Wall -Iinclude -Ifirmware\uno_watchdog
 set COMMON=src\common\bay_logic.cpp src\common\ipc.cpp src\common\serial_link.cpp src\common\event_log.cpp
 set LIBS=-lsocket -lm
 
