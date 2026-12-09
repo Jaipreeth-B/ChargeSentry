@@ -1,0 +1,7 @@
+# Shell scripts run on QNX/Linux: a CRLF checkout (core.autocrlf=true on
+# Windows) turns "#!/bin/sh" into "#!/bin/sh\r" and the script "not found".
+*.sh   text eol=lf
+Makefile text eol=lf
+
+# Windows Command Prompt scripts.
+*.bat  text eol=crlf

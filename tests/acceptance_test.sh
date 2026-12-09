@@ -7,7 +7,16 @@
 #   ./tests/acceptance_test.sh [build/host]
 # Works on Linux and on a QNX target (uses only POSIX sh, kill, sleep, grep).
 set -u
-B=${1:-build/host}
+# Binary dir: the argument, else the script's own dir when the binaries sit
+# next to it (copied to a QNX target), else the host build.
+HERE=$(cd "$(dirname "$0")" && pwd)
+if [ -n "${1:-}" ]; then B=$1
+elif [ -x "$HERE/cs_isolator" ]; then B=$HERE
+else B=build/host; fi
+if [ ! -x "$B/cs_isolator" ]; then
+    echo "no ChargeSentry binaries in '$B' - pass the folder holding cs_isolator, e.g. ./acceptance_test.sh ." >&2
+    exit 2
+fi
 W=/tmp/cs_accept.$$
 rm -rf "$W" && mkdir -p "$W" || exit 1
 NAME=cs_accept_$$
